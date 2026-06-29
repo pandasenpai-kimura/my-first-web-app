@@ -1,24 +1,541 @@
-<!-- <!DOCTYPE html>
-<html>
-  <head>
-    <meta charset="utf-8">
-    <title>Progate</title>
-    <link rel="stylesheet" href="stylesheet.css">
-  </head>
-  <body>
-    <h1 class="title">HTML & CSS の開発環境を用意しよう！</h1>
-    <p>自分のPCでWebページを開発する方法を学習しましょう</p>
-  </body>
-</html> -->
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ja">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My GitHub Pages Site</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My First Web App</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #202124;
+      --muted: #626a73;
+      --paper: #fffaf0;
+      --panel: #ffffff;
+      --line: #ded7c7;
+      --green: #0f766e;
+      --blue: #2563eb;
+      --rose: #e11d48;
+      --gold: #ca8a04;
+      --shadow: 0 18px 50px rgba(32, 33, 36, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        linear-gradient(135deg, rgba(15, 118, 110, 0.12), transparent 36%),
+        linear-gradient(315deg, rgba(37, 99, 235, 0.10), transparent 32%),
+        var(--paper);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    .app {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 32px 0;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo {
+      display: grid;
+      width: 46px;
+      height: 46px;
+      place-items: center;
+      border: 2px solid var(--ink);
+      border-radius: 8px;
+      background: #fffbeb;
+      box-shadow: 5px 5px 0 var(--green);
+      font-weight: 800;
+    }
+
+    h1,
+    h2,
+    p {
+      margin: 0;
+    }
+
+    h1 {
+      font-size: clamp(1.7rem, 3vw, 2.6rem);
+      line-height: 1.1;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .date-pill {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.7);
+      padding: 10px 14px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .panel,
+    .task-card {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.88);
+      box-shadow: var(--shadow);
+    }
+
+    .panel {
+      padding: 20px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 180px;
+      gap: 18px;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .hero h2 {
+      font-size: clamp(1.45rem, 2.6vw, 2.2rem);
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .illustration {
+      width: 100%;
+      max-width: 180px;
+      justify-self: end;
+    }
+
+    .task-form {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .task-form input {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 13px 14px;
+      background: #fff;
+      color: var(--ink);
+      outline: none;
+    }
+
+    .task-form input:focus {
+      border-color: var(--green);
+      box-shadow: 0 0 0 4px rgba(15, 118, 110, 0.14);
+    }
+
+    .primary,
+    .icon-button {
+      border: 0;
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, opacity 0.16s ease;
+    }
+
+    .primary {
+      border-radius: 8px;
+      background: var(--green);
+      color: #fff;
+      padding: 0 18px;
+      font-weight: 700;
+      box-shadow: 0 10px 22px rgba(15, 118, 110, 0.22);
+    }
+
+    .primary:hover,
+    .icon-button:hover {
+      transform: translateY(-1px);
+    }
+
+    .task-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .task-card {
+      display: grid;
+      grid-template-columns: 34px minmax(0, 1fr) 34px;
+      gap: 10px;
+      align-items: center;
+      min-height: 58px;
+      padding: 10px;
+      box-shadow: none;
+    }
+
+    .check {
+      display: grid;
+      width: 28px;
+      height: 28px;
+      place-items: center;
+      border: 2px solid var(--green);
+      border-radius: 50%;
+      background: #fff;
+      color: transparent;
+    }
+
+    .task-card.done .check {
+      background: var(--green);
+      color: #fff;
+    }
+
+    .task-card.done .task-text {
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+
+    .task-text {
+      overflow-wrap: anywhere;
+      line-height: 1.45;
+    }
+
+    .icon-button {
+      display: grid;
+      width: 34px;
+      height: 34px;
+      place-items: center;
+      border-radius: 8px;
+      background: #f8fafc;
+      color: var(--rose);
+    }
+
+    .stats {
+      display: grid;
+      gap: 14px;
+    }
+
+    .meter {
+      display: grid;
+      place-items: center;
+      min-height: 220px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #f8fafc;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .meter svg {
+      width: 154px;
+      height: 154px;
+      transform: rotate(-90deg);
+    }
+
+    .meter circle {
+      fill: none;
+      stroke-width: 12;
+      stroke-linecap: round;
+    }
+
+    .meter .track {
+      stroke: #e2e8f0;
+    }
+
+    .meter .progress {
+      stroke: var(--blue);
+      stroke-dasharray: 377;
+      stroke-dashoffset: 377;
+      transition: stroke-dashoffset 0.28s ease;
+    }
+
+    .meter-label {
+      position: absolute;
+      text-align: center;
+    }
+
+    .meter-label strong {
+      display: block;
+      font-size: 2.3rem;
+    }
+
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .summary div {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      padding: 14px 10px;
+      text-align: center;
+    }
+
+    .summary strong {
+      display: block;
+      font-size: 1.35rem;
+    }
+
+    .summary span {
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .empty {
+      border: 1px dashed var(--line);
+      border-radius: 8px;
+      padding: 18px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    @media (max-width: 780px) {
+      .topbar,
+      .hero {
+        align-items: start;
+      }
+
+      .topbar,
+      .layout,
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .topbar {
+        display: grid;
+      }
+
+      .date-pill {
+        width: fit-content;
+      }
+
+      .illustration {
+        justify-self: start;
+        max-width: 140px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .app {
+        width: min(100% - 20px, 1120px);
+        padding: 18px 0;
+      }
+
+      .task-form {
+        grid-template-columns: 1fr;
+      }
+
+      .primary {
+        min-height: 46px;
+      }
+
+      .summary {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
 <body>
-    <h1>Welcome to My GitHub Pages Site</h1>
-    <p>This is my first GitHub Pages deployment!</p>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">01</div>
+        <div>
+          <h1>My First Web App</h1>
+          <p class="subtitle">今日やることを小さく決めるタスクアプリ</p>
+        </div>
+      </div>
+      <div class="date-pill" id="today"></div>
+    </header>
+
+    <section class="layout">
+      <div class="panel">
+        <div class="hero">
+          <div>
+            <h2>一日のスタートを、見える形に。</h2>
+            <p>タスクを追加して、終わったものにチェックを入れましょう。内容はこのブラウザに保存されます。</p>
+          </div>
+          <svg class="illustration" viewBox="0 0 180 160" role="img" aria-label="机の上のノートとチェックマークのイラスト">
+            <rect x="22" y="34" width="112" height="92" rx="8" fill="#ffffff" stroke="#202124" stroke-width="4"/>
+            <path d="M42 60h72M42 82h72M42 104h44" stroke="#64748b" stroke-width="6" stroke-linecap="round"/>
+            <circle cx="128" cy="112" r="34" fill="#0f766e"/>
+            <path d="M112 112l10 10 24-28" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M32 26l14-14M142 34l18-8M26 138l-14 10" stroke="#ca8a04" stroke-width="6" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <form class="task-form" id="taskForm">
+          <input id="taskInput" type="text" maxlength="80" placeholder="例: READMEを更新する" aria-label="新しいタスク">
+          <button class="primary" type="submit">追加</button>
+        </form>
+
+        <div class="task-list" id="taskList"></div>
+      </div>
+
+      <aside class="panel stats" aria-label="進捗">
+        <div class="meter">
+          <svg viewBox="0 0 154 154" aria-hidden="true">
+            <circle class="track" cx="77" cy="77" r="60"></circle>
+            <circle class="progress" id="progressCircle" cx="77" cy="77" r="60"></circle>
+          </svg>
+          <div class="meter-label">
+            <strong id="percent">0%</strong>
+            <span>完了率</span>
+          </div>
+        </div>
+
+        <div class="summary">
+          <div>
+            <strong id="totalCount">0</strong>
+            <span>合計</span>
+          </div>
+          <div>
+            <strong id="doneCount">0</strong>
+            <span>完了</span>
+          </div>
+          <div>
+            <strong id="leftCount">0</strong>
+            <span>残り</span>
+          </div>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <script>
+    const storageKey = "my-first-web-app.tasks";
+    const taskForm = document.querySelector("#taskForm");
+    const taskInput = document.querySelector("#taskInput");
+    const taskList = document.querySelector("#taskList");
+    const progressCircle = document.querySelector("#progressCircle");
+    const percent = document.querySelector("#percent");
+    const totalCount = document.querySelector("#totalCount");
+    const doneCount = document.querySelector("#doneCount");
+    const leftCount = document.querySelector("#leftCount");
+    const today = document.querySelector("#today");
+    const circumference = 377;
+
+    let tasks = JSON.parse(localStorage.getItem(storageKey) || "[]");
+
+    today.textContent = new Intl.DateTimeFormat("ja-JP", {
+      dateStyle: "full"
+    }).format(new Date());
+
+    function saveTasks() {
+      localStorage.setItem(storageKey, JSON.stringify(tasks));
+    }
+
+    function renderTasks() {
+      taskList.innerHTML = "";
+
+      if (tasks.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "empty";
+        empty.textContent = "最初のタスクを追加してみましょう。";
+        taskList.append(empty);
+      }
+
+      tasks.forEach((task) => {
+        const card = document.createElement("article");
+        card.className = `task-card${task.done ? " done" : ""}`;
+
+        const check = document.createElement("button");
+        check.className = "check";
+        check.type = "button";
+        check.textContent = "✓";
+        check.setAttribute("aria-label", task.done ? "未完了に戻す" : "完了にする");
+        check.addEventListener("click", () => toggleTask(task.id));
+
+        const text = document.createElement("p");
+        text.className = "task-text";
+        text.textContent = task.text;
+
+        const remove = document.createElement("button");
+        remove.className = "icon-button";
+        remove.type = "button";
+        remove.textContent = "×";
+        remove.setAttribute("aria-label", "削除");
+        remove.addEventListener("click", () => deleteTask(task.id));
+
+        card.append(check, text, remove);
+        taskList.append(card);
+      });
+
+      renderStats();
+    }
+
+    function renderStats() {
+      const total = tasks.length;
+      const done = tasks.filter((task) => task.done).length;
+      const left = total - done;
+      const ratio = total === 0 ? 0 : Math.round((done / total) * 100);
+
+      totalCount.textContent = total;
+      doneCount.textContent = done;
+      leftCount.textContent = left;
+      percent.textContent = `${ratio}%`;
+      progressCircle.style.strokeDashoffset = circumference - (circumference * ratio) / 100;
+    }
+
+    function addTask(text) {
+      tasks.unshift({
+        id: crypto.randomUUID(),
+        text,
+        done: false
+      });
+      saveTasks();
+      renderTasks();
+    }
+
+    function toggleTask(id) {
+      tasks = tasks.map((task) => task.id === id ? { ...task, done: !task.done } : task);
+      saveTasks();
+      renderTasks();
+    }
+
+    function deleteTask(id) {
+      tasks = tasks.filter((task) => task.id !== id);
+      saveTasks();
+      renderTasks();
+    }
+
+    taskForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const text = taskInput.value.trim();
+      if (!text) return;
+      addTask(text);
+      taskInput.value = "";
+      taskInput.focus();
+    });
+
+    renderTasks();
+  </script>
 </body>
 </html>
